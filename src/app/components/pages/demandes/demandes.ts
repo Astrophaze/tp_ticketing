@@ -9,9 +9,12 @@ import { DataService } from '../../../data-service';
   styleUrl: './demandes.scss',
 })
 export class Demandes {
-   dataDemandes: any[] = [];
+  dataDemandes: any[] = [];
 
-  constructor(private data: DataService, private cdr: ChangeDetectorRef) {
+  constructor(
+    private data: DataService,
+    private cdr: ChangeDetectorRef,
+  ) {
     this.data.fetchDemandes().subscribe({
       next: (response) => {
         let result = JSON.parse(response);

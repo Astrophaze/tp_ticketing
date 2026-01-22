@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterLink } from "@angular/router";
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-menu',
@@ -7,6 +7,4 @@ import { RouterLink } from "@angular/router";
   templateUrl: './menu.html',
   styleUrl: './menu.scss',
 })
-export class Menu {
-
-}
+export class Menu {}

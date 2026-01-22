@@ -5,15 +5,13 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root',
 })
 export class DataService {
-
   constructor(private monClientHttp: HttpClient) {}
-
 
   fetchDemandes() {
     return this.monClientHttp.get('http://exercice-api.loc/ticketing.php', {
-      headers: { "Authorization" : "VBnAzKpOLlf5DZSNpNuXJmvg5" },
-      responseType: 'text'
-    })
+      headers: { Authorization: 'VBnAzKpOLlf5DZSNpNuXJmvg5' },
+      responseType: 'text',
+    });
   }
 
   fetchRegions() {
@@ -21,20 +19,21 @@ export class DataService {
   }
 
   fetchDepartements(codeRegion: string) {
-    return this.monClientHttp.get('https://geo.api.gouv.fr/regions/' + codeRegion + '/departements');
+    return this.monClientHttp.get(
+      'https://geo.api.gouv.fr/regions/' + codeRegion + '/departements',
+    );
   }
 
-
   fetchCommunes(codeDepartement: string) {
-    return this.monClientHttp.get('https://geo.api.gouv.fr/departements/' + codeDepartement + '/communes');
+    return this.monClientHttp.get(
+      'https://geo.api.gouv.fr/departements/' + codeDepartement + '/communes',
+    );
   }
 
   envoyerFormulaire(formValues: FormData) {
-    return this.monClientHttp.post('http://exercice-api.loc/ticketing.php', formValues,
-      {
-        headers: { "Authorization" : "VBnAzKpOLlf5DZSNpNuXJmvg5" },
-        responseType: 'text'
-      }
-    );
+    return this.monClientHttp.post('http://exercice-api.loc/ticketing.php', formValues, {
+      headers: { Authorization: 'VBnAzKpOLlf5DZSNpNuXJmvg5' },
+      responseType: 'text',
+    });
   }
 }

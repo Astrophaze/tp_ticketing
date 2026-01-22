@@ -1,1 +1,10 @@
-/* You can add global styles to this file, and also import other style files */
+
+body {
+  background-color: #e0eafc;
+
+  background-image: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #2d3748;
+}

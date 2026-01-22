@@ -1,0 +1,27 @@
+header {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+  .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .navbar-nav {
+      margin-left: auto;
+    }
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #4a5568;
+    margin-left: 24px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #3182ce;
+    }
+  }
+}

@@ -1,7 +1,8 @@
 # Récupérer le TP ticketing
 
 ## Prérequis
-- VM Homestead
+- WSL 2 avec Ubuntu
+- VM Vagrant avec Homestead + MariaDB11
 - npm v11+
 - Node v20+
 - Angular CLI v21+

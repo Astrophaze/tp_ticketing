@@ -5,164 +5,124 @@
       <div class="row">
         <div class="col-12 col-md-6 my-3">
           <label class="my-2" for="nom">Nom / prénom</label>
-          <input
-            type="text"
-            formControlName="nom"
-            class="form-control"
-            placeholder="Votre nom / prénom..."
-            [class.is-invalid]="formulaire.get('nom')?.invalid && formulaire.get('nom')?.touched"
-          />
+          <input type="text" formControlName="nom" class="form-control" placeholder="Votre nom / prénom..."
+            [class.is-invalid]="formulaire.get('nom')?.invalid && formulaire.get('nom')?.touched" />
           @if (formulaire.get('nom')?.hasError('required') && formulaire.get('nom')?.touched) {
-            <div class="text-danger small mt-1">Veuillez renseigner votre nom</div>
+          <div class="text-danger small mt-1">Veuillez renseigner votre nom</div>
           }
           @if (formulaire.get('nom')?.hasError('minlength') && formulaire.get('nom')?.touched) {
-            <div class="text-danger small mt-1">Votre nom doit faire au moins 3 caractères</div>
+          <div class="text-danger small mt-1">Votre nom doit faire au moins 3 caractères</div>
           }
           @if (formulaire.get('nom')?.hasError('maxlength') && formulaire.get('nom')?.touched) {
-            <div class="text-danger small mt-1">Votre nom ne doit pas excéder 50 carctères</div>
+          <div class="text-danger small mt-1">Votre nom ne doit pas excéder 50 carctères</div>
           }
         </div>
         <div class="col-12 col-md-6 my-3">
           <label class="my-2" for="email">Email</label>
-          <input
-            type="email"
-            formControlName="email"
-            class="form-control"
-            placeholder="Votre email..."
+          <input type="email" formControlName="email" class="form-control" placeholder="Votre email..."
             [class.is-invalid]="
               formulaire.get('email')?.invalid && formulaire.get('email')?.touched
-            "
-          />
+            " />
           @if (formulaire.get('email')?.hasError('required') && formulaire.get('email')?.touched) {
-            <div class="text-danger small mt-1">Veuillez renseigner votre email</div>
+          <div class="text-danger small mt-1">Veuillez renseigner votre email</div>
           }
           @if (formulaire.get('email')?.hasError('email') && formulaire.get('email')?.touched) {
-            <div class="text-danger small mt-1">Veuillez renseigner un email valide</div>
+          <div class="text-danger small mt-1">Veuillez renseigner un email valide</div>
           }
         </div>
       </div>
       <div class="row">
         <div class="col-12 col-md-4 my-3">
           <label class="my-2" for="region">Région</label>
-          <select
-            id="region"
-            formControlName="region"
-            class="form-control"
-            (change)="onRegionChange($event)"
+          <select id="region" formControlName="region" class="form-control" (change)="onRegionChange($event)"
             [class.is-invalid]="
               formulaire.get('region')?.invalid && formulaire.get('region')?.touched
-            "
-          >
+            ">
             <option value="">Choisissez une région</option>
             @for (region of dataRegions; track region.nom) {
-              <option [value]="region.code">{{ region.nom }}</option>
+            <option [value]="region.code">{{ region.nom }}</option>
             }
           </select>
           @if (
-            formulaire.get('region')?.hasError('required') && formulaire.get('region')?.touched
+          formulaire.get('region')?.hasError('required') && formulaire.get('region')?.touched
           ) {
-            <div class="text-danger small mt-1">Veuillez renseigner votre région</div>
+          <div class="text-danger small mt-1">Veuillez renseigner votre région</div>
           }
         </div>
         <div class="col-12 col-md-4 my-3">
           <label class="my-2" for="departement">Département</label>
-          <select
-            id="departement"
-            formControlName="departement"
-            class="form-control"
-            (change)="onDepartementChange($event)"
-            [class.is-invalid]="
+          <select id="departement" formControlName="departement" class="form-control"
+            (change)="onDepartementChange($event)" [class.is-invalid]="
               formulaire.get('departement')?.invalid && formulaire.get('departement')?.touched
-            "
-          >
+            ">
             <option value="">Choisissez un département</option>
             @for (departement of dataDepartements; track departement.code) {
-              <option [value]="departement.code">{{ departement.nom }}</option>
+            <option [value]="departement.code">{{ departement.nom }}</option>
             }
           </select>
           @if (
-            formulaire.get('departement')?.hasError('required') &&
-            formulaire.get('departement')?.touched
+          formulaire.get('departement')?.hasError('required') &&
+          formulaire.get('departement')?.touched
           ) {
-            <div class="text-danger small mt-1">Veuillez renseigner votre département</div>
+          <div class="text-danger small mt-1">Veuillez renseigner votre département</div>
           }
         </div>
         <div class="col-12 col-md-4 my-3">
           <label class="my-2" for="commune">Commune</label>
-          <select
-            id="commune"
-            formControlName="commune"
-            class="form-control"
-            [class.is-invalid]="
+          <select id="commune" formControlName="commune" class="form-control" [class.is-invalid]="
               formulaire.get('commune')?.invalid && formulaire.get('commune')?.touched
-            "
-          >
+            ">
             <option value="">Choisissez une commune</option>
             @for (commune of dataCommunes; track commune.code) {
-              <option [value]="commune.code">{{ commune.nom }}</option>
+            <option [value]="commune.code">{{ commune.nom }}</option>
             }
           </select>
           @if (
-            formulaire.get('commune')?.hasError('required') && formulaire.get('commune')?.touched
+          formulaire.get('commune')?.hasError('required') && formulaire.get('commune')?.touched
           ) {
-            <div class="text-danger small mt-1">Veuillez renseigner votre commune</div>
+          <div class="text-danger small mt-1">Veuillez renseigner votre commune</div>
           }
         </div>
       </div>
       <div class="my-3">
         <label class="my-2" for="sujet">Sujet</label>
-        <input
-          type="text"
-          formControlName="sujet"
-          class="form-control"
-          placeholder="Sujet de votre message..."
-          [class.is-invalid]="formulaire.get('sujet')?.invalid && formulaire.get('sujet')?.touched"
-        />
+        <input type="text" formControlName="sujet" class="form-control" placeholder="Sujet de votre message..."
+          [class.is-invalid]="formulaire.get('sujet')?.invalid && formulaire.get('sujet')?.touched" />
         @if (formulaire.get('sujet')?.hasError('required') && formulaire.get('sujet')?.touched) {
-          <div class="text-danger small mt-1">Veuillez renseigner le sujet de votre demande</div>
+        <div class="text-danger small mt-1">Veuillez renseigner le sujet de votre demande</div>
         }
         @if (formulaire.get('sujet')?.hasError('maxlength') && formulaire.get('sujet')?.touched) {
-          <div class="text-danger small mt-1">Le sujet de votre demande est trop long</div>
+        <div class="text-danger small mt-1">Le sujet de votre demande est trop long</div>
         }
       </div>
       <div class="my-3">
         <label class="my-2" for="message">Message</label>
-        <textarea
-          id="message"
-          formControlName="message"
-          class="form-control"
-          placeholder="Votre message..."
+        <textarea id="message" formControlName="message" class="form-control" placeholder="Votre message..."
           [class.is-invalid]="
             formulaire.get('message')?.invalid && formulaire.get('message')?.touched
-          "
-        ></textarea>
+          "></textarea>
         @if (
-          formulaire.get('message')?.hasError('required') && formulaire.get('message')?.touched
+        formulaire.get('message')?.hasError('required') && formulaire.get('message')?.touched
         ) {
-          <div class="text-danger small mt-1">
-            Si vous voulez nous envoyer un message, ça peut être pas mal de le renseigner...
-          </div>
+        <div class="text-danger small mt-1">
+          Si vous voulez nous envoyer un message, ça peut être pas mal de le renseigner...
+        </div>
         }
         @if (
-          formulaire.get('message')?.hasError('minlength') && formulaire.get('message')?.touched
+        formulaire.get('message')?.hasError('minlength') && formulaire.get('message')?.touched
         ) {
-          <div class="text-danger small mt-1">Votre message est trop court</div>
+        <div class="text-danger small mt-1">Votre message est trop court</div>
         }
         @if (
-          formulaire.get('message')?.hasError('maxlength') && formulaire.get('message')?.touched
+        formulaire.get('message')?.hasError('maxlength') && formulaire.get('message')?.touched
         ) {
-          <div class="text-danger small mt-1">
-            Pour le bien de notre équipe, veuillez raccourcir votre message
-          </div>
+        <div class="text-danger small mt-1">
+          Pour le bien de notre équipe, veuillez raccourcir votre message
+        </div>
         }
       </div>
       <div class="my-3">
-        <button
-          type="submit"
-          id="boutonResa"
-          class="btn btn-primary form-control"
-          [disabled]="formulaire.invalid"
-        >
+        <button type="submit" id="boutonResa" class="btn btn-primary form-control" [disabled]="formulaire.invalid">
           Envoyer le message
         </button>
       </div>

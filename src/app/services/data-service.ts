@@ -9,7 +9,6 @@ export class DataService {
 
   fetchDemandes() {
     return this.monClientHttp.get('http://exercice-api.loc/ticketing.php', {
-      headers: { Authorization: 'VBnAzKpOLlf5DZSNpNuXJmvg5' },
       responseType: 'text',
     });
   }
@@ -32,7 +31,6 @@ export class DataService {
 
   envoyerFormulaire(formValues: FormData) {
     return this.monClientHttp.post('http://exercice-api.loc/ticketing.php', formValues, {
-      headers: { Authorization: 'VBnAzKpOLlf5DZSNpNuXJmvg5' },
       responseType: 'text',
     });
   }

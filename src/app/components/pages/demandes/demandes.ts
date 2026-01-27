@@ -1,6 +1,6 @@
 import { Component, ChangeDetectorRef } from '@angular/core';
 import { ListeDemandes } from '../../liste-demandes/liste-demandes';
-import { DataService } from '../../../data-service';
+import { DataService } from '../../../services/data-service';
 
 @Component({
   selector: 'app-demandes',
